@@ -62,21 +62,48 @@ l <- millefyPlot(track_data=tdlist, track_type=tt, heights=heights,
 dev.off()
 ```
 
-- Paste that code into the left side of RStudio's panels at the caret prompt and hit return. That will produce the file `first_plot_out.pdf`. Double-click on that file listed in the bottom right pane in RStudio, the file navigation pane, and it should open the PDF in your browser. Note that the Quick example says:
+- Paste that code into the left side of RStudio's panels at the caret prompt and hit return. That will produce the file `first_plot_out.pdf` in the file browser panr in the bottom right. Double-click on the name of that file listed in the bottom right pane in RStudio, the file navigation pane, and it should open the PDF in your browser. Note that the Quick example says:
 
 >"When we don't set the sc_sort_destiny parameter (default), the order of single cells is the order of `bwfiles`."
 
-- Next the Quick_example covers, "When we set sc_sort_destiny = 'all', all single cells are reordered by diffusion maps." That code adapted how it was just above would be:
+- Next the 'Quick example' file aims to cover, "When we set sc_sort_destiny = 'all', all single cells are reordered by diffusion maps." (The associated code in the Quick_example and Tutorial seem to leave out actually apllying the setting though. It is correctly implemented under 'Saving Millefy plots' in the full Tutorial for Millefy, as well as below.) That code adapted with that setting and to make the PDF file would be:
 
 ```R
+text_main = "cells reordered by diffusion maps"
 pdf("second_plot_out.pdf")
 l <- millefyPlot(track_data=tdlist, track_type=tt, heights=heights,
           sc_type = "heatmap",
           chr = chr, start = start, end = end,
           sc_avg = TRUE, sc_avg_height = 1,
+          sc_sort_destiny = 'all',
           title = text_main)
 dev.off()
 ```
 
-- Paste that code into the left side of RStudio's panels at the caret prompt and hit return. That will produce the file `second_plot_out.pdf`. Double-click on that file listed in the bottom right pane in RStudio, the file navigation pane, and it should open the PDF in your browser
+- Paste that code into the left side of RStudio's panels at the caret prompt and hit return. That will produce the file `second_plot_out.pdf`. Double-click on the file name listed in the bottom right pane in RStudio, the file navigation pane, and it should open the PDF in your browser.  
+You'll notice the coverage intensity progresses top to bottom and that the color bands on the left indicating the groupings are interspersed now.
 
+- The end of the 'Quick example' document covers how `millefy_adjust()` can be used to more easily and faster update settings and get a plot. At the same time it also covers the use of `sc_sort_destiny = 'group'` so that all single cells in each group are reordered by diffusion maps. Let's plot this last example from the Quick_example document combining those like so:
+
+```R
+pdf("third_plot_out.pdf")
+text_main = "cells within each group reordered by diffusion maps"
+millefy_adjust( sc_sort_destiny = 'group')
+dev.off()
+```
+
+That comes out descending in intensity relative the image in the documentation. I have no idea why as this point. Since there are only six samples though in this case it would be straightforward to adjust bwfiles order to match the order with the intensity increasing for each group and not specify a `sc_destiny` setting.
+
+....Note that this plot differs from the output illustrated in `first_plot_out.pdf` subtly. It is most apparent if you compare the coverage displayed in the top two samples to the right of the orange band on the left.
+
+
+
+
+pdf("third_OTHERATTEMPT_plot_out.pdf")
+l <- millefyPlot(track_data=tdlist, track_type=tt, heights=heights,
+          sc_type = "heatmap",
+          chr = chr, start = start, end = end,
+          sc_avg = TRUE, sc_avg_height = 1,
+          sc_sort_destiny = 'group',
+          title = text_main)
+dev.off()
