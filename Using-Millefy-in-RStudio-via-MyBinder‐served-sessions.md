@@ -98,9 +98,23 @@ millefy_adjust( sc_sort_destiny = 'group')
 dev.off()
 ```
 
-That comes out descending in intensity relative the image in the documentation. I have no idea why as this point. Since there are only six samples though in this case it would be straightforward to adjust bwfiles order to match the order with the intensity increasing for each group and not specify a `sc_destiny` setting.
+That comes out descending in coverage intensity relative the image in the documentation. I have no idea why as this point. Since there are only six samples though in this case it would be straightforward to adjust bwfiles order to match the order with the intensity increasing for each group and not specify a `sc_destiny` setting. However, while this works in this case, this is a less than satisfying workaround, as with more than a few samples it isn't easily feasible. Another possibility if the groupings need to increase in coverage intensity is to edit the image to flip each group individual. Still less than ideal.
+
+Note that because of the use of `millefy_adjust` last code block will only work if one of the last two prior ones were run. You can do the same without running those first with:
+
+```R
+pdf("third_plot_outFROMownBLOCK.pdf")
+l <- millefyPlot(track_data=tdlist, track_type=tt, heights=heights,
+          sc_type = "heatmap",
+          chr = chr, start = start, end = end,
+          sc_avg = TRUE, sc_avg_height = 1,
+          sc_sort_destiny = 'group',
+          title = text_main)
+dev.off()
+```
 
 ....Note that this plot differs from the output illustrated in `first_plot_out.pdf` subtly. It is most apparent if you compare the coverage displayed in the top two samples to the right of the orange band on the left.
+
 
 
 
