@@ -13,6 +13,8 @@ Step-by-Step:
 library(millefy)
 ```
 
+You may see `There were 14 warnings (use warnings() to see them)`. You can disregard them for now; one is discussed below as it affects how generated plots are displayed.
+
 - Now to get started working through the [Quick example with an included example dataset](https://github.com/yuifu/millefy/blob/0f2dde5a4ae8fa321f626410bc62db0255090f91/tutorial/Quick_example.md) paste in the code below from under the heading 'Prepare tracks and parameters':
 
 ```R
