@@ -7,7 +7,11 @@ Step-by-Step:
 
 - Click the above badge or [click here](https://mybinder.org/v2/gh/fomightez/millefy-binder/master?urlpath=rstudio) to launch a session with RStudio where millefy is already installed. 
 
-- In the pane on the left side of RStudio, after the caret prompt, enter `library(millefy)` and hit return to load the library into the current namespace. It should take at least 30 seconds to a minute.
+- In the pane on the left side of RStudio, after the caret prompt, enter `library(millefy)` and hit return to load the library into the current namespace. It should take at least 30 seconds to a minute. I'll put what you are running below to make it easier to grab the code and run it:
+
+```R
+library(millefy)
+```
 
 - Now to get started working through the [Quick example with an included example dataset](https://github.com/yuifu/millefy/blob/0f2dde5a4ae8fa321f626410bc62db0255090f91/tutorial/Quick_example.md) paste in the code below from under the heading 'Prepare tracks and parameters':
 
