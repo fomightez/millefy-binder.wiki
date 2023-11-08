@@ -10,49 +10,49 @@ Step-by-Step:
 
 2. In the pane on the left side of RStudio, after the caret prompt, enter `library(millefy)` and hit return to load the library into the current namespace. It should take at least 30 seconds to a minute. I'll put what you are running below to make it easier to grab the code and run it:
 
-```R
-library(millefy)
-```
+    ```R
+    library(millefy)
+    ```
 
 You may see `There were 14 warnings (use warnings() to see them)`. You can disregard them for now; one is discussed below as it affects how generated plots are displayed.
 
 3. Now to get started working through the [Quick example with an included example dataset](https://github.com/yuifu/millefy/blob/0f2dde5a4ae8fa321f626410bc62db0255090f91/tutorial/Quick_example.md) paste in the code below from under the heading 'Prepare tracks and parameters':
 
-```R
-# Path to bigWig files
-bwfiles = Sys.glob(file.path(system.file("extdata", package="millefy"), "*.bw"))
+    ```R
+    # Path to bigWig files
+    bwfiles = Sys.glob(file.path(system.file("extdata", package="millefy"), "*.bw"))
 
-# Group labels for bigWig files (same length as \\code{bwfiles})
-groups = c("00h", "00h", "00h", "12h", "12h", "12h")
+    # Group labels for bigWig files (same length as \\code{bwfiles})
+    groups = c("00h", "00h", "00h", "12h", "12h", "12h")
 
-# Color labels for bigWig files (A named vector with the same length as the number of kinds of \\code{groups})
-color_labels <- colorRampPalette(c("yellow", "red"))(length(unique(groups))+1)[1:length(unique(groups))]
-names(color_labels)  <- unique(groups)
+    # Color labels for bigWig files (A named vector with the same length as the number of kinds of \\code{groups})
+    color_labels <- colorRampPalette(c("yellow", "red"))(length(unique(groups))+1)[1:length(unique(groups))]
+    names(color_labels)  <- unique(groups)
 
-# Parameters
-max_value = 7873
+    # Parameters
+    max_value = 7873
 
-# Single cell track
-scTrackBw <- list(path_bam_files = bwfiles, groups = groups, group_colors = color_labels, max_value = max_value, isBw=TRUE)
+    # Single cell track
+    scTrackBw <- list(path_bam_files = bwfiles, groups = groups, group_colors = color_labels, max_value = max_value, isBw=TRUE)
 
-# Gene annotation track (For faster performance, try to use \\code{dt_gtf} paramter)
-path_gtf = system.file("extdata", "example.gtf", package="millefy")
-dt_gtf_exon <- gtfToDtExon(path_gtf)
-geneTrack1 <- list(path_gtf = path_gtf, dt_gtf = dt_gtf_exon, label = "GENCODE")
+    # Gene annotation track (For faster performance, try to use \\code{dt_gtf} paramter)
+    path_gtf = system.file("extdata", "example.gtf", package="millefy")
+    dt_gtf_exon <- gtfToDtExon(path_gtf)
+    geneTrack1 <- list(path_gtf = path_gtf, dt_gtf = dt_gtf_exon, label = "GENCODE")
 
-# Prepare arguments for \\code{millefyPlot()}
-tdlist <- list(scTrackBw, geneTrack1)
-tt <- c("sc", "gene")
-heights = c(12, 2)
-text_main = "My plot"
+    # Prepare arguments for \\code{millefyPlot()}
+    tdlist <- list(scTrackBw, geneTrack1)
+    tt <- c("sc", "gene")
+    heights = c(12, 2)
+    text_main = "My plot"
 
-# Location to visualize
-chr =  "chr19" # character
-start = 5824708 # integer
-end = 5845478 # integer
-```
+    # Location to visualize
+    chr =  "chr19" # character
+    start = 5824708 # integer
+    end = 5845478 # integer
+    ```
 
-That only sets things up.
+    That only sets things up.
 
 4. You may also wish to check out the R kernel-based Jupyter document [test_millefy.ipynb](https://nbviewer.org/github/yuifu/datascience-notebook-millefy/blob/90f30181e77657566bc2b87c0f70fa5118c4c9fb/examples/test_millefy.ipynb), as I find is a little more detailed than the `Quick_example.md` content, and annotates steps like loading the gene models slightly differently in a way that those learning about Millefy use may appreciate.
 
