@@ -59,14 +59,14 @@ Step-by-Step:
 5. With the data and settings specified, you are ready to plot. However, you may note earlier seeing the warning: "`Warning message:
 R graphics engine version 16 is not supported by this version of RStudio. The Plots tab will be disabled until a newer version of RStudio is installed.`". At present, with the RStudio version utilized by the MyBinder system the usual trigger for plots to open in RStudio's 'Plots' pane automatically will not work, and so instead of simply following the ['Plot' section of the Quick example](https://github.com/yuifu/millefy/blob/0f2dde5a4ae8fa321f626410bc62db0255090f91/tutorial/Quick_example.md#plot), it will need adapting using what is covered [under 'Saving Millefy plots' in the full Tutorial for Millefy](https://github.com/yuifu/millefy/blob/0f2dde5a4ae8fa321f626410bc62db0255090f91/tutorial/Tutorial.md#3-saving-millefy-plots). Specifically, by putting `millefyPlot()` between `pdf()` and `dev.off()`, you can save the plot to a PDF file. Because clicking on the produced PDF file in the RStudio file browser will open right in the browser, it shouldn't actually disrupt workflow too much. Here is that code adapted:
 
-```R
-pdf("first_plot_out.pdf")
-l <- millefyPlot(track_data=tdlist, track_type=tt, heights=heights,
-          sc_type = "heatmap",
-          chr = chr, start = start, end = end,
-          sc_avg = TRUE, sc_avg_height = 1,
-          title = text_main)
-dev.off()
+    ```R
+    pdf("first_plot_out.pdf")
+    l <- millefyPlot(track_data=tdlist, track_type=tt, heights=heights,
+              sc_type = "heatmap",
+              chr = chr, start = start, end = end,
+              sc_avg = TRUE, sc_avg_height = 1,
+              title = text_main)
+    dev.off()
 ```
 
 6. Paste that code into the left side of RStudio's panels at the caret prompt and hit return. That will produce the file `first_plot_out.pdf` in the file browser panr in the bottom right. Double-click on the name of that file listed in the bottom right pane in RStudio, the file navigation pane, and it should open the PDF in your browser. Note that the Quick example says:
