@@ -67,7 +67,7 @@ R graphics engine version 16 is not supported by this version of RStudio. The Pl
               sc_avg = TRUE, sc_avg_height = 1,
               title = text_main)
     dev.off()
-```
+    ```
 
 6. Paste that code into the left side of RStudio's panels at the caret prompt and hit return. That will produce the file `first_plot_out.pdf` in the file browser panr in the bottom right. Double-click on the name of that file listed in the bottom right pane in RStudio, the file navigation pane, and it should open the PDF in your browser. Note that the Quick example says:
 
