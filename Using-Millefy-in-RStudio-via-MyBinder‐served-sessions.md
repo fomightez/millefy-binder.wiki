@@ -113,7 +113,7 @@ R graphics engine version 16 is not supported by this version of RStudio. The Pl
     ```
 
     That comes out descending in coverage intensity relative the image in the documentation. I have no idea why as this point. Since there are only six samples though in this case it would be straightforward to adjust bwfiles order to match the order with the intensity increasing for each group and not specify a `sc_destiny` setting. However, while this works in this case, this is a less than satisfying workaround, as with more than a few samples it isn't easily feasible. Another possibility if the groupings need to increase in coverage intensity is to edit the image to flip each group individual. Still less than ideal.  
-    Here is how to get the image in the documentation by specifying the order of `bwfiles` to match 'ascending' trend:
+    Here is how to get the image in the documentation by specifying the order of `bwfiles` to match 'ascending trend':
 
     ```R
     bwfiles <- c("/srv/conda/envs/notebook/lib/R/library/millefy/extdata/RamDA_00h_A06.bw","/srv/conda/envs/notebook/lib/R/library/millefy/extdata/RamDA_00h_A07.bw","/srv/conda/envs/notebook/lib/R/library/millefy/extdata/RamDA_00h_A08.bw","/srv/conda/envs/notebook/lib/R/library/millefy/extdata/RamDA_12h_A07.bw","/srv/conda/envs/notebook/lib/R/library/millefy/extdata/RamDA_12h_A06.bw","/srv/conda/envs/notebook/lib/R/library/millefy/extdata/RamDA_12h_A08.bw")
