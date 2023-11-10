@@ -54,9 +54,9 @@ Step-by-Step:
 
     That only sets things up.
 
-4. You may also wish to check out the R kernel-based Jupyter document [test_millefy.ipynb](https://nbviewer.org/github/yuifu/datascience-notebook-millefy/blob/90f30181e77657566bc2b87c0f70fa5118c4c9fb/examples/test_millefy.ipynb), as I find is a little more detailed than the [Quick_example.md](https://github.com/yuifu/millefy/blob/0f2dde5a4ae8fa321f626410bc62db0255090f91/tutorial/Quick_example.md) content, and annotates steps like loading the gene models slightly differently in a way that those learning about Millefy use may appreciate.
+     While the comments for the settings are present on your screen, I'll pont out that you may also wish to check out the R kernel-based Jupyter document [test_millefy.ipynb](https://nbviewer.org/github/yuifu/datascience-notebook-millefy/blob/90f30181e77657566bc2b87c0f70fa5118c4c9fb/examples/test_millefy.ipynb), as I find is a little more detailed than the basis for this part, the [Quick_example.md](https://github.com/yuifu/millefy/blob/0f2dde5a4ae8fa321f626410bc62db0255090f91/tutorial/Quick_example.md) content, and annotates steps like loading the gene models slightly differently in a way that those learning about Millefy use may appreciate.
 
-5. With the data and settings specified, you are ready to plot. However, you may note earlier seeing the warning: "`Warning message:
+4. With the data and settings specified, you are ready to plot. However, you may note earlier seeing the warning: "`Warning message:
 R graphics engine version 16 is not supported by this version of RStudio. The Plots tab will be disabled until a newer version of RStudio is installed.`". At present, with the RStudio version utilized by the MyBinder system the usual trigger for plots to open in RStudio's 'Plots' pane automatically will not work, and so instead of simply following the ['Plot' section of the Quick example](https://github.com/yuifu/millefy/blob/0f2dde5a4ae8fa321f626410bc62db0255090f91/tutorial/Quick_example.md#plot), it will need adapting using what is covered [under 'Saving Millefy plots' in the full Tutorial for Millefy](https://github.com/yuifu/millefy/blob/0f2dde5a4ae8fa321f626410bc62db0255090f91/tutorial/Tutorial.md#3-saving-millefy-plots). Specifically, by putting `millefyPlot()` between `pdf()` and `dev.off()`, you can save the plot to a PDF file. Because clicking on the produced PDF file in the RStudio file browser will open right in the browser, it shouldn't actually disrupt workflow too much. Here is that code adapted:
 
     ```R
@@ -69,11 +69,11 @@ R graphics engine version 16 is not supported by this version of RStudio. The Pl
     dev.off()
     ```
 
-6. Paste that code into the left side of RStudio's panels at the caret prompt and hit return. That will produce the file `first_plot_out.pdf` in the file browser panr in the bottom right. Double-click on the name of that file listed in the bottom right pane in RStudio, the file navigation pane, and it should open the PDF in your browser. Note that the Quick example says:
+5. Paste that code into the left side of RStudio's panels at the caret prompt and hit return. That will produce the file `first_plot_out.pdf` in the file browser panr in the bottom right. Double-click on the name of that file listed in the bottom right pane in RStudio, the file navigation pane, and it should open the PDF in your browser. Note that the Quick example says:
 
     >"When we don't set the sc_sort_destiny parameter (default), the order of single cells is the order of `bwfiles`."
 
-7. Next the 'Quick example' file aims to cover, "When we set sc_sort_destiny = 'all', all single cells are reordered by diffusion maps." (The associated code in the Quick_example and Tutorial seem to leave out actually apllying the setting though. It is correctly implemented under 'Saving Millefy plots' in the full Tutorial for Millefy, as well as below.) That code adapted with that setting and to make the PDF file would be:
+6. Next the 'Quick example' file aims to cover, "When we set sc_sort_destiny = 'all', all single cells are reordered by diffusion maps." (The associated code in the Quick_example and Tutorial seem to leave out actually apllying the setting though. It is correctly implemented under 'Saving Millefy plots' in the full Tutorial for Millefy, as well as below.) That code adapted with that setting and to make the PDF file would be:
 
     ```R
     text_main = "cells reordered by diffusion maps"
@@ -87,10 +87,10 @@ R graphics engine version 16 is not supported by this version of RStudio. The Pl
     dev.off()
     ```
 
-8. Paste that code into the left side of RStudio's panels at the caret prompt and hit return. That will produce the file `second_plot_out.pdf`. Double-click on the file name listed in the bottom right pane in RStudio, the file navigation pane, and it should open the PDF in your browser.  
+7. Paste that code into the left side of RStudio's panels at the caret prompt and hit return. That will produce the file `second_plot_out.pdf`. Double-click on the file name listed in the bottom right pane in RStudio, the file navigation pane, and it should open the PDF in your browser.  
     You'll notice the coverage intensity progresses top to bottom and that the color bands on the left indicating the groupings are interspersed now.
 
-9. The end of the 'Quick example' document covers how `millefy_adjust()` can be used to more easily and faster update settings and get a plot. At the same time it also covers the use of `sc_sort_destiny = 'group'` so that all single cells in each group are reordered by diffusion maps. Let's plot this last example from the Quick_example document combining those like so:
+8. The end of the 'Quick example' document covers how `millefy_adjust()` can be used to more easily and faster update settings and get a plot. At the same time it also covers the use of `sc_sort_destiny = 'group'` so that all single cells in each group are reordered by diffusion maps. Let's plot this last example from the Quick_example document combining those like so:
 
     ```R
     pdf("third_plot_out.pdf")
