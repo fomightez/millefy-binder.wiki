@@ -132,3 +132,4 @@ R graphics engine version 16 is not supported by this version of RStudio. The Pl
 
     Note that this plot differs from the output illustrated in `first_plot_out.pdf` subtly. It is most apparent if you compare the coverage displayed in the top two samples to the right of the orange band on the left.
 
+9. That completes coverage of the tutorial content provided by the developers. If you are interested in using BAM files as the input, I, Wayne, have added some content covering that using the BAM files provided in the package data. Click [here to view the static form of `test_millefy_with_included_bam_files.ipynb`](https://nbviewer.org/github/fomightez/millefy-binder/blob/master/test_millefy_with_included_bam_files.ipynb). Much of it will be directly transferable to running in RStudio, 
