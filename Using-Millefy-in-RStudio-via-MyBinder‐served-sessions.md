@@ -132,7 +132,7 @@ R graphics engine version 16 is not supported by this version of RStudio. The Pl
 
     Note that this plot differs from the output illustrated in `first_plot_out.pdf` subtly. It is most apparent if you compare the coverage displayed in the top two samples to the right of the orange band on the left.
 
-9. That completes coverage of the tutorial content provided by the developers.   
+9. That completes coverage of the Quick example and some of the tutorial content provided by the developers.   
 You are now encouraged to edit the code and use your own data to plot by uploading it via the remote RStudio session or JupyterLab, the latter of which offers drag-and-drop uploading. (Or install and use Millefy on your own machine.)  
 Keep in mind the MyBinder-served session is temporary. You should probably check the caveats about working there at [the end of this section (step #3)](https://github.com/fomightez/millefy-binder#using-millefy-in-jupyterlab-via-mybinder-served-sessions), the key thing being to **save reguarly anything you make back to your own machine**. Imortantly, unless you work with a notebook file in JupyterLab, you won't ave 'the safety net' the MyBinder Jupyter interface provides.   
 If you are interested in using BAM files as the input, I, Wayne, have added some content covering that using the BAM files provided in the package data. Click [here to view the static form of `test_millefy_with_included_bam_files.ipynb`](https://nbviewer.org/github/fomightez/millefy-binder/blob/master/test_millefy_with_included_bam_files.ipynb). Much of it will be directly transferable to running in RStudio.  
