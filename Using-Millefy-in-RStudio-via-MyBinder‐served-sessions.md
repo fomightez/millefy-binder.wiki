@@ -98,7 +98,7 @@ R graphics engine version 16 is not supported by this version of RStudio. The Pl
     dev.off()
     ```
 
-    Note that because of the use of `millefy_adjust` last code block will only work if one of the last two prior ones were run. Plus, it my hands, I don't see ` millefy_adjust()` work to change the `title` (`millefy_adjust(sc_sort_destiny = 'group', title='should be different')` doesn't work in my attempts despite [the code](https://github.com/yuifu/millefy/blob/cf6cf0c8494df394b71702bfb928ef6bce2c7273/R/millefy-lastplot.R#L107) looking like it should work). You can do the same without needing to run any of the above plot making-steps first, and/or specify the `title` with:
+    Note that because of the use of `millefy_adjust` last code block will only work if one of the last two prior ones were run. Plus, it my hands, I don't see ` millefy_adjust()` work to change the `title`. (`millefy_adjust(sc_sort_destiny = 'group', title='should be different')` doesn't work in my attempts despite [the code](https://github.com/yuifu/millefy/blob/cf6cf0c8494df394b71702bfb928ef6bce2c7273/R/millefy-lastplot.R#L107) looking like it should work. There is no impact in the output title that I can discern.) You can do the same without needing to run any of the above plot making-steps first, and/or specify the `title` with:
 
     ```R
     pdf("third_plot_outFROMownBLOCK.pdf")
