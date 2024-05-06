@@ -125,7 +125,6 @@ R graphics engine version 16 is not supported by this version of RStudio. The Pl
               sc_type = "heatmap",
               chr = chr, start = start, end = end,
               sc_avg = TRUE, sc_avg_height = 1,
-              sc_sort_destiny = 'group',
               title = text_main)
     dev.off()
     ```
